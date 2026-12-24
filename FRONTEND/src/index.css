@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+
+  --color-pastel-pink: #F8DDE5;
+  --color-cream: #FFF8EF;
+  --color-soft-peach: #F6C9AE;
+  --color-light-lavender: #E9E0F5;
+  --color-warm-brown: #8B6855;
+  --color-deep-brown: #5C4438;
+  --color-gold-accent: #D9B76E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFF8EF;
+    color: #5C4438;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFF8EF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* 3D Perspective & Card Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Luxury Storybook Shadows & Glass */
+.storybook-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(217, 183, 110, 0.28);
+  box-shadow:
+    0 20px 45px -15px rgba(139, 104, 85, 0.14),
+    0 8px 18px -6px rgba(248, 221, 229, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(120deg, #8B6855 0%, #D9B76E 45%, #B88E44 65%, #8B6855 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -14px, 12px) rotate(2deg); }
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(24px, -6px, 0); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 12s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8EF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E8C5CF;
+  border-radius: 9999px;
+  border: 2px solid #FFF8EF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D9B76E;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-shimmer-text,
+  .animate-float-slow,
+  .animate-cloud-drift {
+    animation: none !important;
+  }
+}
